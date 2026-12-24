@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>风格图册 · 社团门户</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{--bg:#e9eae6;--ink:#15171a;--mute:#5c6066;--line:#c3c6c0;--pick:#1f43e0;--card:#dfe1dc}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans SC",system-ui,sans-serif;padding-bottom:96px}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--pick);outline-offset:3px}
+.wrap{max-width:1560px;margin:0 auto;padding:0 clamp(16px,3vw,48px)}
+header.wrap{padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+h1{font-size:clamp(44px,8.2vw,128px);line-height:1;font-weight:900;letter-spacing:-.045em;text-wrap:balance}
+header p{max-width:34em;color:#33373c}
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-block:1px solid var(--line)}
+.bar .wrap{display:flex;gap:4px 20px;align-items:center;flex-wrap:wrap;min-height:56px;padding-block:6px}
+.bar button{padding:6px 2px;min-height:40px;color:var(--mute);border-bottom:2px solid transparent}
+.bar button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+.bar a{margin-left:auto;color:var(--mute);text-decoration:none}.bar a+a{margin-left:0}.bar a:hover{color:var(--ink)}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,80px) clamp(16px,2.4vw,40px);padding-top:32px}
+.d{min-width:0}
+.pv{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--card)}
+.pv img,.pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv video{opacity:0;transition:opacity .25s}.pv.on video{opacity:1}
+.d.picked .pv{outline:4px solid var(--pick);outline-offset:4px}
+.hd{display:flex;align-items:baseline;gap:14px;margin-top:16px}
+.hd b{font:700 15px/1 "JetBrains Mono",monospace;color:var(--mute)}
+.hd h2{font-size:clamp(24px,2.3vw,34px);line-height:1.2;font-weight:900;letter-spacing:-.02em}
+.hd h2 a{text-decoration:none}.hd h2 a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.hd button{margin-left:auto;flex:none;padding:7px 16px;border:1.5px solid var(--ink);min-height:40px;font-weight:700;white-space:nowrap}
+.hd button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:#fff}
+.d p{margin-top:8px;max-width:38em}
+.mt{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:10px;color:var(--mute);font-size:14px}
+.sw{display:flex;box-shadow:0 0 0 1px #a9ada6}.sw i{width:26px;height:14px}
+section{margin-top:clamp(72px,9vw,140px)}
+section>h2{font-size:clamp(30px,4vw,56px);line-height:1.1;font-weight:900;letter-spacing:-.03em}
+section>p{margin:12px 0 28px;max-width:44em;color:#33373c}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:900px;font-size:15px}
+th{white-space:nowrap}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500}td:first-child{font-weight:700;white-space:nowrap}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:32px 20px}
+.refs a{text-decoration:none;display:block}.refs img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--card)}
+.refs b{display:block;margin-top:10px}.refs a:hover b{text-decoration:underline;text-underline-offset:4px}.refs span{font-size:14px;line-height:1.6;color:#44484e;display:block}
+.note{margin-top:clamp(72px,9vw,140px);padding-top:20px;padding-bottom:20px}.note p{font-size:14px;color:var(--mute);max-width:60em}
+.tray{position:fixed;inset:auto 0 0 0;background:var(--ink);color:#fff;z-index:20;transform:translateY(100%);visibility:hidden;transition:transform .3s,visibility .3s}
+.tray.on{transform:none;visibility:visible}.tray .wrap{display:flex;gap:10px 24px;align-items:center;min-height:68px;flex-wrap:wrap;padding-block:10px}
+.tray button{background:#fff;color:var(--ink);padding:8px 18px;font-weight:700;margin-left:auto;min-height:42px}
+@media(max-width:820px){header.wrap,#list{grid-template-columns:minmax(0,1fr)}.bar a{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap"><h1>十六种<br>社团门户</h1><p>同一份内容，十六种做法。点开任意一个都是能滚动、能玩的完整页面。先凭直觉标出想留下的两三个，再告诉我喜欢它哪一点；不同方案的配色、玩法和排版可以混搭。</p></header>
+<nav class="bar" aria-label="筛选"><div class="wrap"><button data-f="all" aria-pressed="true">全部</button><button data-f="浅" aria-pressed="false">浅色底</button><button data-f="深" aria-pressed="false">深色底</button><button data-f="pick" aria-pressed="false">只看入围</button><a href="#compare">横向对比</a><a href="#refs">真实参考站</a></div></nav>
+<main class="wrap">
+<div id="list"></div>
+<section id="compare"><h2>横向对比</h2><p>“换内容”指以后更新大事记和新闻时，要不要连带改 3D 场景；这一列是预估，定稿时可以把增减条目做成自动适配。</p><div class="tb"><table><thead><tr><th>方案</th><th>底色</th><th>气质</th><th>怎么玩</th><th>换内容（预估）</th><th>更适合</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section id="refs"><h2>真实参考站</h2><p>都是线上能打开的网站，截图于 2026 年 12 月 24 日。看到喜欢的手法，也可以直接说“要这个站的某某感觉”。</p><div class="refs" id="rf"></div></section>
+</main>
+<footer class="wrap note"><p>选型演示，不是正式网站。成员数、大事记、通知、新闻和项目都是虚构示例，与任何同名组织无关。</p><p>15、16 号的版式分别参考 Hack Club 与 Cal Hacks，文案与图形均为重新创作，没有隶属或合作关系。参考站缩略图版权归各网站所有。</p></footer>
+<div class="tray" id="tray"><div class="wrap"><span id="ts" aria-live="polite"></span><button id="cp">复制我的选择</button></div></div>
+<script src="assets/gallery/data.js"></script>
+<script>
+const $=s=>document.querySelector(s),KEY='style-picks';let picks=new Set;try{picks=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch{}
+const list=$('#list'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let filter='all';
+for(const d of DEMOS){const num=d.id.slice(0,2),el=document.createElement('article');el.className='d';el.dataset.id=d.id;
+el.innerHTML=`<a class="pv" href="demos/${d.id}/index.html" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/gallery/${d.id}.jpg" alt="" loading="lazy"><video src="assets/gallery/${d.id}.webm" muted loop playsinline preload="none"></video></a><div class="hd"><b>${num}</b><h2><a href="demos/${d.id}/index.html" target="_blank">${d.n}</a></h2><button aria-label="入围 ${d.n}">入围</button></div><p>${d.line}</p><div class="mt"><span class="sw" aria-hidden="true">${d.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${d.mood}</span><span>${d.play}</span></div>`;
+const pv=el.querySelector('.pv'),v=el.querySelector('video');const on=()=>{if(still)return;v.play().then(()=>pv.classList.add('on')).catch(()=>{})},off=()=>{v.pause();pv.classList.remove('on')};
+if(matchMedia('(hover:hover)').matches){el.addEventListener('mouseenter',on);el.addEventListener('mouseleave',off)}else new IntersectionObserver(e=>e[0].isIntersecting?on():off(),{threshold:.7}).observe(pv);
+el.querySelector('button').onclick=()=>{picks.has(d.id)?picks.delete(d.id):picks.add(d.id);save()};list.append(el);
+const r=document.createElement('tr');r.innerHTML=`<td><a href="demos/${d.id}/index.html" target="_blank">${num} ${d.n}</a></td><td>${d.tone}</td><td>${d.mood}</td><td>${d.play}</td><td>${d.edit||''}</td><td>${d.fit||''}</td>`;$('#tb').append(r)}
+$('#rf').innerHTML=REFS.map(r=>`<a href="${r.u}" target="_blank" rel="noreferrer"><img src="assets/refs/${r.k}.jpg" alt="" loading="lazy"><b>${r.n}</b><span>${r.t}</span></a>`).join('');
+function save(){try{localStorage.setItem(KEY,JSON.stringify([...picks]))}catch{}draw()}
+function names(){return DEMOS.filter(d=>picks.has(d.id)).map(d=>d.id.slice(0,2)+' '+d.n)}
+function draw(){for(const el of list.children){const d=DEMOS.find(x=>x.id===el.dataset.id),p=picks.has(d.id);el.classList.toggle('picked',p);const b=el.querySelector('.hd button');b.setAttribute('aria-pressed',p);b.textContent=p?'已入围':'入围';el.hidden=!(filter==='all'||filter===d.tone||(filter==='pick'&&p))}$('#tray').classList.toggle('on',picks.size>0);$('#ts').textContent='已入围：'+names().join('、')}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('#cp').onclick=async e=>{const t='我入围的风格：'+names().join('、');try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}e.target.textContent='已复制';setTimeout(()=>e.target.textContent='复制我的选择',1500)};
+draw();
+</script>
+</body></html>

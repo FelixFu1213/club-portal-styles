@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机房夜班 · 开源社</title>
+<meta name="description" content="深夜还亮着的一条机房走廊。开源社，计算机与人工智能学生社团。">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-at="hero">
+<a class="skip" href="#timeline" data-go="timeline">跳到内容</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header id="bar">
+  <a class="brand" href="#hero" data-go="hero">开源社</a>
+  <nav aria-label="板块">
+    <a href="#timeline" data-go="timeline">大事记</a>
+    <a href="#notices" data-go="notices">通知</a>
+    <a href="#projects" data-go="projects">项目</a>
+    <a href="#news" data-go="news">新闻</a>
+    <a href="#terminal" data-go="terminal">终端</a>
+  </nav>
+  <a class="far" href="#old" data-go="old">尽头那盏灯 <b id="dist">48 米</b></a>
+  <div class="tools"><button id="snd" type="button" aria-pressed="false">声音 关</button><button id="mode" type="button" aria-pressed="false">纯文本</button></div>
+</header>
+
+<main id="doc">
+  <section id="hero"><div id="heroCopy"><p id="h-kind"></p><h1><span class="sr">开源社 </span><span id="h-slogan"></span></h1><p id="h-intro"></p><dl id="h-stats"></dl><p class="cue">向下滚动，沿走廊往前走</p></div></section>
+  <section id="timeline"><div class="doc"><h2>大事记</h2><ol id="d-timeline"></ol></div></section>
+  <section id="notices"><div class="doc"><h2>重要通知</h2><ul id="d-notices"></ul></div></section>
+  <section id="projects"><div class="doc"><h2>项目</h2><ul id="d-projects"></ul></div></section>
+  <section id="news"><div class="doc"><h2>新闻</h2><ul id="d-news"></ul></div></section>
+  <section id="terminal"><div class="doc"><h2>值班终端</h2></div></section>
+  <section id="old"><footer id="endCopy">
+    <p class="last"><span>那年 7 个人，</span><span>现在 <b id="cnt">7</b> 个。</span><br><span>它一直没关。</span></p>
+    <address><span id="c-place"></span><span id="c-time"></span><a id="c-mail" href="#"></a><a class="back" href="../../index.html">← 返回风格图册</a></address>
+  </footer></section>
+</main>
+
+<div id="hots" aria-label="屏幕上的可点区域">
+  <button id="h-ack" class="hot txt" type="button">确认算力小屋停机告警，关掉蜂鸣</button>
+  <div id="hot-projects"></div>
+  <div id="hot-news"></div>
+  <form id="tform" class="hot"><label class="sr" for="tin">终端命令</label><input id="tin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
+  <button id="h-power" class="hot txt" type="button">按一下旧服务器的电源键</button>
+</div>
+<div id="chips" aria-label="常用命令"><button type="button" data-c="help">help</button><button type="button" data-c="timeline">大事记</button><button type="button" data-c="notices">通知</button><button type="button" data-c="projects">项目</button><button type="button" data-c="news">新闻</button><button type="button" data-c="ssh old">ssh old</button></div>
+<div id="toast" aria-hidden="true"></div>
+<div id="termlog" class="sr" role="log" aria-live="polite" aria-label="终端输出"></div>
+<div id="say" class="sr" role="status"></div>
+
+<script src="../../assets/content.js"></script>
+<script src="../../assets/vendor/three.bundle.js"></script>
+<script src="gfx.js"></script>
+<script src="screens.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>梯度山水 · 开源社</title>
+<meta name="description" content="一卷山水，也是一张损失曲面。朱砂一点，从二〇一九年的峰顶做梯度下降。">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#timeline">跳到大事记</a>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="9" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.9" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <filter id="chopf" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.7"/>
+  </filter>
+  <filter id="edge" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+  </filter>
+</svg>
+
+<nav id="nav" data-veil=".97" aria-label="主导航">
+  <a class="seal" href="#top" aria-label="回到卷首"><span>开</span><span>源</span></a>
+  <a href="#timeline" data-s="timeline">大事记</a>
+  <a href="#notices" data-s="notices">通知</a>
+  <a href="#projects" data-s="projects">项目</a>
+  <a href="#news" data-s="news">新闻</a>
+</nav>
+
+<aside id="hud" data-veil=".94" aria-hidden="true">
+  <svg viewBox="0 0 220 56" preserveAspectRatio="none"><path id="curveAll"/><path id="curveDone"/></svg>
+  <i id="curveDot"></i>
+  <p><b>loss</b> <span id="hLoss">—</span><b>‖∇L‖</b> <span id="hGrad">—</span><b>step</b> <span id="hStep">—</span></p>
+</aside>
+
+<div id="marks" aria-hidden="true"></div>
+<div id="probe" aria-hidden="true"></div>
+
+<main id="top">
+  <header class="hero" data-sec="top">
+    <div class="title" data-veil="1.02">
+      <h1 id="h-name"></h1>
+      <p class="slogan" id="h-slogan"></p>
+      <p class="hint">点一下山，落一滴朱砂，看它收敛到哪里。</p>
+    </div>
+    <div class="lede" data-veil="1">
+      <p id="h-intro"></p>
+      <dl id="h-stats"></dl>
+    </div>
+    <a class="hot" data-veil=".9" id="h-hot" href="#notices"></a>
+  </header>
+
+  <section id="timeline" data-sec="timeline" aria-labelledby="t-h"><h2 id="t-h" class="vh">大事记</h2></section>
+
+  <section id="notices" data-sec="notices" aria-labelledby="n-h">
+    <div class="stele">
+      <h2 id="n-h">通知</h2>
+      <div id="n-list"></div>
+    </div>
+  </section>
+
+  <section id="projects" data-sec="projects" aria-labelledby="p-h">
+    <div class="stage">
+      <h2 id="p-h" class="vh">项目</h2>
+      <svg id="leads" aria-hidden="true"></svg>
+      <ol id="p-tags"></ol>
+      <div id="p-notes"></div>
+    </div>
+  </section>
+
+  <section id="news" data-sec="news" aria-labelledby="w-h">
+    <div class="colophon" data-veil="1">
+      <h2 id="w-h">新闻</h2>
+      <div id="w-list"></div>
+    </div>
+  </section>
+
+  <footer id="foot" data-sec="foot">
+    <div class="end" data-veil="1">
+      <p class="fin"><span class="seal big" aria-hidden="true"><span>开</span><span>源</span></span></p>
+      <div class="ct" id="f-ct"></div>
+      <a class="back" href="../../index.html">← 返回风格图册</a>
+    </div>
+  </footer>
+</main>
+
+<script src="../../assets/content.js"></script>
+<script src="dom.js"></script>
+<script src="../../assets/vendor/three.bundle.js"></script>
+<script src="shaders.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

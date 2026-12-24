@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>调度室 · 开源社</title>
+<meta name="description" content="开源社：计算机与人工智能学生社团。你是这台社团机器的调度器。">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#timeline">跳到正文</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header id="bar">
+  <a class="brand" href="#top"><b></b><i></i></a>
+  <p id="state" role="status"><span class="lamp"></span><span class="t">运转中</span></p>
+  <nav aria-label="板块">
+    <a href="#timeline">大事记</a><a href="#notices">通知</a><a href="#projects">项目</a><a href="#news">新闻</a>
+  </nav>
+  <button id="snd" type="button" aria-pressed="false">声音<em>关</em></button>
+</header>
+
+<main>
+  <section id="top" data-st="hero">
+    <div class="hero-txt thud">
+      <h1 id="h1"></h1>
+      <p class="slogan" id="slogan"></p>
+      <p class="intro" id="intro"></p>
+      <p class="role" id="role"></p>
+    </div>
+  </section>
+
+  <section id="timeline" data-st="timeline">
+    <div class="pin">
+      <div class="board thud">
+        <div class="board-head">
+          <h2>大事记</h2>
+          <p>单核机器，一次只跑一件事。每一段一直运行，直到下一件事抢占它。</p>
+        </div>
+        <div class="gantt" id="gantt"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notices" data-st="notices">
+    <div class="irq">
+      <h2 class="thud">重要通知</h2>
+      <p class="lead thud">通知就是硬件中断：牌子砸下来，机器先停，确认之后再转。</p>
+      <ol id="signs"></ol>
+    </div>
+  </section>
+
+  <section id="projects" data-st="projects">
+    <div class="pin">
+      <div class="queue thud">
+        <div class="queue-head">
+          <h2>项目</h2>
+          <p id="qhint">把方块拖进工位，它才运行。点名字也行。</p>
+        </div>
+        <div class="lane run"><h3>运行</h3><ul data-lane="cpu"></ul></div>
+        <div class="lane"><h3>就绪</h3><ul data-lane="ready"></ul></div>
+        <div class="lane"><h3>等待</h3><ul data-lane="wait"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" data-st="news">
+    <div class="tray">
+      <h2 class="thud">新闻</h2>
+      <div id="sheets"></div>
+      <div class="tray-lip" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <footer id="foot" data-st="foot">
+    <div class="nameplate thud" id="nameplate"></div>
+  </footer>
+</main>
+
+<aside id="ann" aria-label="通知光字牌">
+  <ol id="wins"></ol>
+  <button id="ack" type="button"><b>ACK</b><span>确认</span></button>
+</aside>
+
+<script src="../../assets/content.js"></script>
+<script src="../../assets/vendor/three.bundle.js"></script>
+<script src="textures.js"></script>
+<script src="machine.js"></script>
+<script src="sound.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

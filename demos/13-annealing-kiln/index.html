@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>退火炉 · 开源社</title>
+<meta name="theme-color" content="#120c08">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#timeline">跳到正文</a>
+<header class="nav">
+  <a class="mark" href="#top">开源社</a>
+  <nav aria-label="板块">
+    <a href="#timeline">大事记</a><a href="#notices">通知</a><a href="#projects">项目</a><a href="#news">新闻</a>
+  </nav>
+</header>
+
+<div id="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <main id="main"></main>
+</div>
+
+<aside class="bellows" aria-label="炉温">
+  <output class="deg" id="deg"><b>1280</b><i>℃</i></output>
+  <div class="tube" id="tube" role="slider" tabindex="0" aria-label="炉温，拖动风箱升温，松手自然降温" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="1280" aria-valuenow="1280">
+    <div class="col"><div class="fill" id="fill"></div></div>
+    <span class="tick" style="--p:1">1280</span>
+    <span class="tick tc" style="--p:.49">凝固点</span>
+    <div class="grip" id="grip"><span>风箱</span></div>
+  </div>
+  <dl class="sa">
+    <div><dt>能量</dt><dd id="saE">0</dd></div>
+    <div><dt>接受</dt><dd id="saA">0%</dd></div>
+  </dl>
+  <button type="button" id="refire">再烧一窑</button>
+  <button type="button" id="snd" aria-pressed="false">开片声 关</button>
+</aside>
+
+<script src="../../assets/content.js"></script>
+<script src="../../assets/vendor/three.bundle.js"></script>
+<script src="page.js"></script>
+<script src="glsl.js"></script>
+<script src="kiln.js"></script>
+</body>
+</html>

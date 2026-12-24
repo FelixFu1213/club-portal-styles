@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潜空间星图 · 开源社</title>
+<meta name="description" content="开源社，计算机与人工智能学生社团。全部内容是一张可以倾斜、可以检索的星图。">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<svg id="leads" aria-hidden="true"></svg>
+<div id="tags" aria-hidden="true"></div>
+<div id="tip" aria-hidden="true"></div>
+
+<header id="bar">
+  <a class="brand" href="#top" data-go="top"><b>开源社</b><i>Open Source</i></a>
+  <nav aria-label="四块大陆">
+    <a href="#timeline" data-go="timeline" data-k="e"><svg viewBox="-104 -104 208 208" aria-hidden="true"></svg>大事记</a>
+    <a href="#notices" data-go="notices" data-k="n"><svg viewBox="-104 -104 208 208" aria-hidden="true"></svg>通知<em title="有紧急通知"></em></a>
+    <a href="#projects" data-go="projects" data-k="p"><svg viewBox="-104 -104 208 208" aria-hidden="true"></svg>项目</a>
+    <a href="#news" data-go="news" data-k="w"><svg viewBox="-104 -104 208 208" aria-hidden="true"></svg>新闻</a>
+  </nav>
+  <form id="find" role="search">
+    <label for="q">检索</label>
+    <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="在星图里找：显卡、报名、304" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+    <button type="button" id="clr" hidden aria-label="清除检索">清除</button>
+    <div id="found" hidden><p id="sum" role="status"></p><ol id="hits" role="listbox" aria-label="检索结果"></ol></div>
+  </form>
+</header>
+
+<main id="main"></main>
+<script src="../../assets/content.js"></script>
+<script src="data.js"></script>
+<script src="page.js"></script>
+<script>
+/* 先让标题上屏，再刻图 */
+requestAnimationFrame(function () { setTimeout(function () { ['../../assets/vendor/three.bundle.js', 'figures.js', 'engine.js', 'scene.js', 'main.js'].forEach(function (u) { var s = document.createElement('script'); s.src = u; s.async = false; document.body.appendChild(s); }); }, 0); });
+</script>
+</body>
+</html>

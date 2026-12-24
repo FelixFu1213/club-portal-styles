@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>暗房放映厅 · 开源社</title>
+<meta name="description" content="开源社——计算机与人工智能学生社团。一卷正在显影的 35mm 胶片。">
+<meta name="theme-color" content="#0D0C0B">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#timeline">跳到大事记</a>
+<header class="bar">
+  <a class="bar-name" href="#top">开源社</a>
+  <a class="bar-notice" href="#notices" id="barNotice"></a>
+  <nav aria-label="主导航" id="nav">
+    <a href="#timeline">大事记</a><a href="#notices">通知</a><a href="#projects">项目</a><a href="#news">新闻</a>
+  </nav>
+</header>
+<canvas id="gl" aria-hidden="true"></canvas>
+<main>
+  <section class="hero" id="top" aria-label="片头"></section>
+  <section class="reel" id="timeline" aria-labelledby="h-timeline"></section>
+  <section class="bill" id="notices" aria-labelledby="h-notices"></section>
+  <section class="list" id="projects" aria-labelledby="h-projects"></section>
+  <section class="mag" id="news" aria-labelledby="h-news"></section>
+</main>
+<footer class="end" id="contact"></footer>
+<div class="show" id="show" role="dialog" aria-modal="true" aria-label="项目放映" hidden></div>
+<script src="../../assets/content.js"></script>
+<script src="dom.js"></script>
+<script src="../../assets/vendor/three.bundle.js"></script>
+<script src="studio.js"></script>
+<script src="scenes.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

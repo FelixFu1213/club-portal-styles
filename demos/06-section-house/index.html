@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社团剖面馆 · 开源社</title>
+<meta name="description" content="把社团历史盖成一栋可以抽开的楼：八层，八年。">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<svg id="wire" aria-hidden="true"></svg>
+<div id="tags" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#top"><b></b><span></span></a>
+  <nav aria-label="主导航">
+    <a href="#timeline" data-nav="timeline">大事记</a>
+    <a href="#notices" data-nav="notices">重要通知</a>
+    <a href="#projects" data-nav="projects">项目</a>
+    <a href="#news" data-nav="news">新闻</a>
+  </nav>
+</header>
+
+<aside class="ruler" aria-label="楼层电梯">
+  <div class="scale"></div>
+  <ol></ol>
+  <i class="cab"></i>
+</aside>
+
+<main>
+  <section id="top" class="hero">
+    <h1 class="stack"><span class="solid"></span><span class="cut" aria-hidden="true"></span></h1>
+    <div class="lead">
+      <p class="kind"></p>
+      <p class="slogan"></p>
+      <p class="intro"></p>
+      <dl class="stats"></dl>
+      <a class="lift" href="#timeline"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21V4M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>向下滚动，电梯上行</span></a>
+    </div>
+    <div class="aa" aria-hidden="true"><i>A</i><i>A</i><b></b></div>
+  </section>
+
+  <section id="timeline" class="tl" aria-label="大事记">
+    <div class="stage"><h2 class="vh">大事记</h2></div>
+  </section>
+
+  <section id="notices" class="nt" aria-labelledby="h-nt">
+    <div class="totem">
+      <h2 id="h-nt">重要通知<small>入口导视</small></h2>
+      <ul></ul>
+      <i class="leg"></i><i class="leg"></i>
+    </div>
+  </section>
+
+  <section id="projects" class="pj" aria-labelledby="h-pj">
+    <div class="stage">
+      <h2 id="h-pj">敲门<small>六个项目，六扇门</small></h2>
+      <div class="doors"></div>
+      <button class="back" type="button" hidden>关门，回到整栋楼</button>
+    </div>
+  </section>
+
+  <section id="news" class="nw" aria-labelledby="h-nw">
+    <div class="stage">
+      <h2 id="h-nw">外墙长廊<small>新闻</small></h2>
+      <div class="caps"></div>
+    </div>
+  </section>
+
+  <footer id="foot" class="ft">
+    <div class="block"></div>
+  </footer>
+</main>
+
+<script src="../../assets/content.js"></script>
+<script src="../../assets/vendor/three.bundle.js"></script>
+<script src="../../assets/vendor/motion.bundle.js"></script>
+<script src="kit.js"></script>
+<script src="floors.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

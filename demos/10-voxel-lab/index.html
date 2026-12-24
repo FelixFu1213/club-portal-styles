@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>像素实验室 · 开源社</title>
+<meta name="description" content="一间可以走进去的体素活动室：旧实验楼 304。">
+<meta name="theme-color" content="#8fdccd">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#timeline">跳到大事记</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<header class="hud">
+  <a class="brand px" href="#home"><i>304</i><span data-c="name"></span></a>
+  <nav aria-label="板块"><a class="px" href="#timeline"><canvas data-ic="map"></canvas><span>大事记</span></a><a class="px" href="#notices"><canvas data-ic="talk"></canvas><span>通知</span></a><a class="px" href="#projects"><canvas data-ic="bag"></canvas><span>项目</span></a><a class="px" href="#news"><canvas data-ic="pin"></canvas><span>新闻</span></a></nav>
+  <button class="sw" type="button" aria-pressed="false" aria-label="关灯"><b class="rocker"><i></i></b><span class="px sw-t">关灯</span></button>
+</header>
+<main>
+  <section id="home" data-view="home">
+    <div class="hero">
+      <h1 class="px" data-c="name"></h1>
+      <p class="slogan px" data-c="slogan"></p>
+      <p class="intro" data-c="intro"></p>
+      <button class="bigsw px" type="button" data-sw><b class="rocker"><i></i></b><span class="sw-t">关灯</span><kbd>L</kbd></button>
+    </div>
+    <dl class="stats" id="stats"></dl>
+  </section>
+
+  <section id="timeline" aria-labelledby="h-t">
+    <h2 id="h-t" class="sr">大事记</h2>
+    <ol id="levels"></ol>
+    <div class="world" id="world"><canvas id="map" aria-hidden="true"></canvas><div class="nodes" id="nodes"></div><canvas id="hero-sprite" aria-hidden="true"></canvas></div>
+  </section>
+
+  <section id="notices" aria-labelledby="h-n">
+    <div class="talk"><h2 id="h-n" class="px sec">重要通知</h2><div id="dialogs"></div></div>
+  </section>
+
+  <section id="projects" aria-labelledby="h-p">
+    <div class="bagwrap"><div class="bag win">
+      <h2 id="h-p" class="px bar"><span>物品栏</span><small id="cap"></small></h2>
+      <div class="slots" id="slots"></div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div></div>
+  </section>
+
+  <section id="news" data-view="news" aria-labelledby="h-w">
+    <div class="cork"><h2 id="h-w" class="px plate">布告栏</h2><div id="notes"></div></div>
+  </section>
+
+  <footer id="end" data-view="end">
+    <div class="last win">
+      <h2 class="px"><span class="d">最后离开的同学，<br>请关灯。</span><span class="n">灯关好了。<br>路上小心。</span></h2>
+      <button class="bigsw px" type="button" data-sw><b class="rocker"><i></i></b><span class="sw-t">关灯</span><kbd>L</kbd></button>
+      <dl id="contact"></dl>
+      <a class="back" href="../../index.html">← 返回风格图册</a>
+    </div>
+  </footer>
+</main>
+<div id="tip" class="px" aria-hidden="true"></div>
+<div id="toast" class="px" role="status"></div>
+<noscript><p style="padding:20px">这间活动室需要 JavaScript 才能开门。</p></noscript>
+<script src="../../assets/content.js"></script>
+<script src="../../assets/vendor/three.bundle.js"></script>
+<script src="vox.js"></script>
+<script src="room.js"></script>
+<script src="scene.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>模型合成器 · 开源社</title>
+<meta name="description" content="开源社：一台可以亲手拧动、拨动、插线的桌面仪器。">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#timeline">跳到大事记</a>
+<div id="bg" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<svg id="leads" aria-hidden="true"></svg>
+
+<header class="bar">
+  <a class="mark" href="#top"><b></b><i></i></a>
+  <nav aria-label="板块">
+    <a href="#timeline" data-s="timeline">大事记</a>
+    <a href="#notices" data-s="notices">通知</a>
+    <a href="#projects" data-s="projects">项目</a>
+    <a href="#news" data-s="news">新闻</a>
+  </nav>
+  <a class="alert" href="#notices"></a>
+  <button class="snd" type="button" aria-pressed="false"><span>声音</span><i aria-hidden="true"></i></button>
+</header>
+
+<main>
+  <section id="top" aria-label="首屏">
+    <h1></h1>
+    <div class="lead">
+      <p class="slogan"></p>
+      <p class="intro"></p>
+      <p class="try"></p>
+    </div>
+  </section>
+
+  <section id="timeline" aria-label="大事记">
+    <div class="pin">
+      <div class="panel">
+        <h2>大事记</h2>
+        <ol class="events"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="notices" aria-label="重要通知">
+    <div class="pin">
+      <div class="panel">
+        <h2>重要通知</h2>
+        <ul class="tapes"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-label="社团项目">
+    <div class="pin">
+      <h2>项目</h2>
+      <ul class="channels"></ul>
+      <div class="patched" aria-live="polite"></div>
+      <aside class="tag" hidden></aside>
+    </div>
+  </section>
+
+  <section id="news" aria-label="新闻">
+    <div class="side"><h2>新闻</h2><p>往下滚，它就继续往外打印。</p></div>
+    <div class="slip"></div>
+  </section>
+
+  <footer id="contact">
+    <div class="foot"></div>
+  </footer>
+</main>
+
+<div id="proxies" role="group" aria-label="机器控件"></div>
+
+<script src="../../assets/content.js"></script>
+<script src="../../assets/vendor/three.bundle.js"></script>
+<script src="textures.js"></script>
+<script src="machine.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
