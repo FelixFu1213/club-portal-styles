@@ -50,7 +50,6 @@ dialog label{margin-top:20px}
 #dl{list-style:none;padding:3px;margin-top:14px;display:grid;gap:14px}
 #dl li{display:flex;align-items:center;gap:14px;font-weight:700}#dl img{width:80px;height:50px;object-fit:cover;flex:none;outline:3px solid var(--pick)}
 #dl i{font:700 14px/1 "JetBrains Mono",monospace;color:var(--mute)}
-#code,.cf input{font-family:"JetBrains Mono","Noto Sans SC",monospace;letter-spacing:.06em;text-transform:uppercase}#code::placeholder,.cf input::placeholder{letter-spacing:0;text-transform:none}
 .err{font-weight:700}.err:not(:empty){margin-top:18px;padding:12px 14px;border:1.5px solid var(--ink);background:#fff;line-height:1.6}
 #done p{margin-top:12px}
 
@@ -66,10 +65,10 @@ dialog label{margin-top:20px}
 #rk em{font-style:normal;font-size:13px;line-height:1;padding:5px 7px;background:var(--pick);color:#fff}
 #rk .b{height:16px}#rk .b i{display:block;height:100%;background:#5c6066;border-radius:0 4px 4px 0}#rk .me .b i{background:var(--pick)}
 #rk .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}#rk .v small{font-size:13px;font-weight:400;color:var(--mute);margin-right:8px}
-.cf{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:24px;max-width:520px}.cf label{flex:1 1 100%}.cf input{flex:1 1 200px;width:auto;margin:0}
-.cf .err{flex:1 1 100%;margin:0}.cf .err:not(:empty){margin:0}
-
 /* 管理 */
+#entry .lk{font-size:14px;font-weight:400;color:var(--mute)}#entry{margin-top:12px}
+#af{display:flex;flex-wrap:wrap;gap:10px;max-width:420px;margin-top:12px}#af label{flex:1 1 100%;margin-bottom:-4px}#af input{flex:1 1 180px;width:auto;margin:0;font-family:"JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+#af .err{flex:1 1 100%;max-width:none;margin:0;font-size:16px;color:var(--ink)}
 .ad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px clamp(32px,5vw,80px)}
 .ad h3{min-height:46px;display:flex;align-items:center;font-size:22px;line-height:1.4;font-weight:900}.ad label{margin-top:18px}
 .ad input{max-width:340px}.adh{display:flex;justify-content:space-between;align-items:center;gap:16px}

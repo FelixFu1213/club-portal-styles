@@ -51,25 +51,24 @@ th{white-space:nowrap}th,td{text-align:left;padding:12px 16px 12px 0;border-bott
 <link rel="stylesheet" href="assets/gallery/vote.css">
 </head>
 <body>
-<header class="wrap"><h1>十六种<br>社团门户</h1><div class="intro"><p>同一份内容，十六种做法。点开任意一个都是能滚动、能玩的完整页面。凭直觉选出最喜欢的，最多三个，然后提交投票；能顺手写一句喜欢哪一点更好。不用找样样都满意的，不同方案的配色、玩法和排版可以混搭。</p><div class="info" id="info" role="status"></div></div></header>
+<header class="wrap"><h1>十六种<br>社团门户</h1><div class="intro"><p>同一份内容，十六种做法。点开任意一个都是能滚动、能玩的完整页面。凭直觉选出最喜欢的，最多三个，直接投，不用登录；截止前用同一台设备可以改票。能顺手写一句喜欢哪一点更好。不用找样样都满意的，不同方案的配色、玩法和排版可以混搭。</p><div class="info" id="info" role="status"></div></div></header>
 <nav class="bar" aria-label="筛选"><div class="wrap"><button data-f="all" aria-pressed="true">全部</button><button data-f="浅" aria-pressed="false">浅色底</button><button data-f="深" aria-pressed="false">深色底</button><button data-f="pick" aria-pressed="false">只看我选的</button><a href="#results">投票结果</a><a href="#compare">横向对比</a><a href="#refs">真实参考站</a></div></nav>
 <main class="wrap">
 <div id="list"></div>
 <p id="none" hidden>还没有选。看到喜欢的，点它旁边的“选它”，最多三个。</p>
 <section id="results" tabindex="-1" aria-labelledby="rh"><h2 id="rh">投票结果</h2><div id="rs"></div></section>
-<section id="admin" hidden aria-labelledby="ah"><h2 id="ah">管理</h2><p>只有用管理员码才能看到这里。管理员码只管看结果和定截止时间，不能投票；你自己要投，请换成你的成员邀请码。</p><div class="ad">
+<section id="admin" tabindex="-1" hidden aria-labelledby="ah"><h2 id="ah">管理</h2><p>只有登录了管理员码的设备能看到这里。用完公用电脑记得退出。<button class="lk" id="ad-out">退出管理</button></p><div class="ad">
 <div><h3>截止时间</h3><p id="ad-now"></p><label for="ad-dt">新的截止时间（按你这台设备的时区）</label><input type="datetime-local" id="ad-dt"><div class="row"><button class="btn main" id="ad-save">保存</button><button class="btn" id="ad-clear">清除截止时间</button><button class="btn" id="ad-stop">立刻截止</button></div><div class="ask" id="ad-ask" role="group" aria-labelledby="ad-q" hidden><p id="ad-q"></p><div class="row"><button class="btn main" id="ad-yes">确定截止</button><button class="btn" id="ad-no">先不截止</button></div></div><p class="msg" id="ad-msg" role="status"></p></div>
 <div><div class="adh"><h3>大家的理由</h3><button class="btn" id="ad-csv">下载 CSV</button></div><p id="ad-n"></p><ul id="ad-notes"></ul></div></div></section>
 <section id="compare"><h2>横向对比</h2><p>“换内容”指以后更新大事记和新闻时，要不要连带改 3D 场景；这一列是预估，定稿时可以把增减条目做成自动适配。</p><div class="tb"><table><thead><tr><th>方案</th><th>底色</th><th>气质</th><th>怎么玩</th><th>换内容（预估）</th><th>更适合</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <section id="refs"><h2>真实参考站</h2><p>都是线上能打开的网站，截图于 2026 年 12 月 24 日。看到喜欢的手法，也可以直接说“要这个站的某某感觉”。</p><div class="refs" id="rf"></div></section>
 </main>
-<footer class="wrap note"><p>选型演示，不是正式网站。成员数、大事记、通知、新闻和项目都是虚构示例，与任何同名组织无关。</p><p>15、16 号的版式分别参考 Hack Club 与 Cal Hacks，文案与图形均为重新创作，没有隶属或合作关系。参考站缩略图版权归各网站所有。</p></footer>
+<footer class="wrap note"><p>选型演示，不是正式网站。成员数、大事记、通知、新闻和项目都是虚构示例，与任何同名组织无关。</p><p>15、16 号的版式分别参考 Hack Club 与 Cal Hacks，文案与图形均为重新创作，没有隶属或合作关系。参考站缩略图版权归各网站所有。</p><div id="entry" hidden><button class="lk" id="ad-open" aria-expanded="false" aria-controls="af">管理员入口</button><form id="af" novalidate hidden><label for="adc">管理员码</label><input id="adc" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-describedby="ad-err"><button class="btn main" id="ad-in">登录</button><p class="err" id="ad-err" role="alert"></p></form></div></footer>
 <div class="tray" id="tray" role="region" aria-label="我的选择"><div class="full" role="alert" id="full"></div><div class="wrap"><b id="ts"></b><ul id="chips"></ul><div class="acts"><button id="undo" class="sub">恢复原来的</button><button id="go"></button><a id="golink">去投票</a></div></div></div>
 <p class="sr" id="live" role="status"></p>
 <dialog id="dlg" aria-labelledby="dh"><form id="vf" novalidate>
 <h2 id="dh" tabindex="-1">提交投票</h2>
 <ul id="dl"></ul><p class="hint" id="dt"></p>
-<label for="code">邀请码</label><input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="例如 ABCD-EFGH" aria-describedby="codeh"><p class="hint" id="codeh"></p>
 <label for="note">喜欢它们哪一点？（选填）</label><textarea id="note" rows="3" aria-describedby="noteh"></textarea><p class="hint two" id="noteh"><span>只有管理员能看到，其他成员看不到。</span><span id="cnt"></span></p>
 <p class="err" id="err" role="alert"></p>
 <div class="row"><button class="btn main" id="send">提交投票</button><button class="btn" type="button" id="back">再看看</button></div>

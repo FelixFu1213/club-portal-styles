@@ -7,7 +7,7 @@
     "check": "tsc -p .",
     "test:api": "node tests/api.mjs",
     "deploy": "node scripts/prepare.mjs && tsc -p . && cf deploy",
-    "codes": "node scripts/codes.mjs"
+    "admin-code": "node scripts/admin-code.mjs"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.2.3",

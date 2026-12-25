@@ -12,7 +12,7 @@ export default defineConfig({
     assets: { runWorkerFirst: ["/api/*"], notFoundHandling: "none" },
     env: {
       DB: bindings.d1({ id: "8edb1802-8799-4bf3-a90e-de467bdb0ddb", name: "club-vote" }),
-      // 同一出口 IP 每分钟 120 次：校园网多人共用 IP 也够用，但挡得住猜码
+      // 同一出口 IP 每分钟 120 次：校园网多人共用 IP 也够用，挡得住刷票脚本
       LIMITER: bindings.rateLimit({ namespace: "1001", simple: { limit: 120, period: 60 } }),
     },
     observability: { enabled: true, traces: { enabled: true } },
