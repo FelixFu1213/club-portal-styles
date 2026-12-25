@@ -8,8 +8,8 @@
 <style>
 :root{--bg:#e9eae6;--ink:#15171a;--mute:#5c6066;--line:#c3c6c0;--pick:#1f43e0;--card:#dfe1dc}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans SC",system-ui,sans-serif;padding-bottom:96px}
+html{scroll-behavior:smooth;scroll-padding:72px 0 var(--tray,96px)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans SC",system-ui,sans-serif;padding-bottom:var(--tray,96px)}
 a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--pick);outline-offset:3px}
 .wrap{max-width:1560px;margin:0 auto;padding:0 clamp(16px,3vw,48px)}
@@ -18,7 +18,7 @@ h1{font-size:clamp(44px,8.2vw,128px);line-height:1;font-weight:900;letter-spacin
 header p{max-width:34em;color:#33373c}
 .bar{position:sticky;top:0;z-index:10;background:var(--bg);border-block:1px solid var(--line)}
 .bar .wrap{display:flex;gap:4px 20px;align-items:center;flex-wrap:wrap;min-height:56px;padding-block:6px}
-.bar button{padding:6px 2px;min-height:40px;color:var(--mute);border-bottom:2px solid transparent}
+.bar button{padding:6px 2px;min-height:44px;color:var(--mute);border-bottom:2px solid transparent}
 .bar button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
 .bar a{margin-left:auto;color:var(--mute);text-decoration:none}.bar a+a{margin-left:0}.bar a:hover{color:var(--ink)}
 #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,80px) clamp(16px,2.4vw,40px);padding-top:32px}
@@ -31,7 +31,7 @@ header p{max-width:34em;color:#33373c}
 .hd b{font:700 15px/1 "JetBrains Mono",monospace;color:var(--mute)}
 .hd h2{font-size:clamp(24px,2.3vw,34px);line-height:1.2;font-weight:900;letter-spacing:-.02em}
 .hd h2 a{text-decoration:none}.hd h2 a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
-.hd button{margin-left:auto;flex:none;padding:7px 16px;border:1.5px solid var(--ink);min-height:40px;font-weight:700;white-space:nowrap}
+.hd button{margin-left:auto;flex:none;padding:7px 18px;border:1.5px solid var(--ink);min-width:78px;min-height:44px;font-weight:700;white-space:nowrap}
 .hd button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:#fff}
 .d p{margin-top:8px;max-width:38em}
 .mt{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-top:10px;color:var(--mute);font-size:14px}
@@ -45,39 +45,46 @@ th{white-space:nowrap}th,td{text-align:left;padding:12px 16px 12px 0;border-bott
 .refs a{text-decoration:none;display:block}.refs img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--card)}
 .refs b{display:block;margin-top:10px}.refs a:hover b{text-decoration:underline;text-underline-offset:4px}.refs span{font-size:14px;line-height:1.6;color:#44484e;display:block}
 .note{margin-top:clamp(72px,9vw,140px);padding-top:20px;padding-bottom:20px}.note p{font-size:14px;color:var(--mute);max-width:60em}
-.tray{position:fixed;inset:auto 0 0 0;background:var(--ink);color:#fff;z-index:20;transform:translateY(100%);visibility:hidden;transition:transform .3s,visibility .3s}
-.tray.on{transform:none;visibility:visible}.tray .wrap{display:flex;gap:10px 24px;align-items:center;min-height:68px;flex-wrap:wrap;padding-block:10px}
-.tray button{background:#fff;color:var(--ink);padding:8px 18px;font-weight:700;margin-left:auto;min-height:42px}
-@media(max-width:820px){header.wrap,#list{grid-template-columns:minmax(0,1fr)}.bar a{display:none}}
+@media(max-width:820px){header.wrap,#list{grid-template-columns:minmax(0,1fr)}.bar a:not([href="#results"]){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="assets/gallery/vote.css">
 </head>
 <body>
-<header class="wrap"><h1>十六种<br>社团门户</h1><p>同一份内容，十六种做法。点开任意一个都是能滚动、能玩的完整页面。先凭直觉标出想留下的两三个，再告诉我喜欢它哪一点；不同方案的配色、玩法和排版可以混搭。</p></header>
-<nav class="bar" aria-label="筛选"><div class="wrap"><button data-f="all" aria-pressed="true">全部</button><button data-f="浅" aria-pressed="false">浅色底</button><button data-f="深" aria-pressed="false">深色底</button><button data-f="pick" aria-pressed="false">只看入围</button><a href="#compare">横向对比</a><a href="#refs">真实参考站</a></div></nav>
+<header class="wrap"><h1>十六种<br>社团门户</h1><div class="intro"><p>同一份内容，十六种做法。点开任意一个都是能滚动、能玩的完整页面。凭直觉选出最喜欢的，最多三个，然后提交投票；能顺手写一句喜欢哪一点更好。不用找样样都满意的，不同方案的配色、玩法和排版可以混搭。</p><div class="info" id="info" role="status"></div></div></header>
+<nav class="bar" aria-label="筛选"><div class="wrap"><button data-f="all" aria-pressed="true">全部</button><button data-f="浅" aria-pressed="false">浅色底</button><button data-f="深" aria-pressed="false">深色底</button><button data-f="pick" aria-pressed="false">只看我选的</button><a href="#results">投票结果</a><a href="#compare">横向对比</a><a href="#refs">真实参考站</a></div></nav>
 <main class="wrap">
 <div id="list"></div>
+<p id="none" hidden>还没有选。看到喜欢的，点它旁边的“选它”，最多三个。</p>
+<section id="results" tabindex="-1" aria-labelledby="rh"><h2 id="rh">投票结果</h2><div id="rs"></div></section>
+<section id="admin" hidden aria-labelledby="ah"><h2 id="ah">管理</h2><p>只有用管理员码才能看到这里。管理员码只管看结果和定截止时间，不能投票；你自己要投，请换成你的成员邀请码。</p><div class="ad">
+<div><h3>截止时间</h3><p id="ad-now"></p><label for="ad-dt">新的截止时间（按你这台设备的时区）</label><input type="datetime-local" id="ad-dt"><div class="row"><button class="btn main" id="ad-save">保存</button><button class="btn" id="ad-clear">清除截止时间</button><button class="btn" id="ad-stop">立刻截止</button></div><div class="ask" id="ad-ask" role="group" aria-labelledby="ad-q" hidden><p id="ad-q"></p><div class="row"><button class="btn main" id="ad-yes">确定截止</button><button class="btn" id="ad-no">先不截止</button></div></div><p class="msg" id="ad-msg" role="status"></p></div>
+<div><div class="adh"><h3>大家的理由</h3><button class="btn" id="ad-csv">下载 CSV</button></div><p id="ad-n"></p><ul id="ad-notes"></ul></div></div></section>
 <section id="compare"><h2>横向对比</h2><p>“换内容”指以后更新大事记和新闻时，要不要连带改 3D 场景；这一列是预估，定稿时可以把增减条目做成自动适配。</p><div class="tb"><table><thead><tr><th>方案</th><th>底色</th><th>气质</th><th>怎么玩</th><th>换内容（预估）</th><th>更适合</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 <section id="refs"><h2>真实参考站</h2><p>都是线上能打开的网站，截图于 2026 年 12 月 24 日。看到喜欢的手法，也可以直接说“要这个站的某某感觉”。</p><div class="refs" id="rf"></div></section>
 </main>
 <footer class="wrap note"><p>选型演示，不是正式网站。成员数、大事记、通知、新闻和项目都是虚构示例，与任何同名组织无关。</p><p>15、16 号的版式分别参考 Hack Club 与 Cal Hacks，文案与图形均为重新创作，没有隶属或合作关系。参考站缩略图版权归各网站所有。</p></footer>
-<div class="tray" id="tray"><div class="wrap"><span id="ts" aria-live="polite"></span><button id="cp">复制我的选择</button></div></div>
+<div class="tray" id="tray" role="region" aria-label="我的选择"><div class="full" role="alert" id="full"></div><div class="wrap"><b id="ts"></b><ul id="chips"></ul><div class="acts"><button id="undo" class="sub">恢复原来的</button><button id="go"></button><a id="golink">去投票</a></div></div></div>
+<p class="sr" id="live" role="status"></p>
+<dialog id="dlg" aria-labelledby="dh"><form id="vf" novalidate>
+<h2 id="dh" tabindex="-1">提交投票</h2>
+<ul id="dl"></ul><p class="hint" id="dt"></p>
+<label for="code">邀请码</label><input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="例如 ABCD-EFGH" aria-describedby="codeh"><p class="hint" id="codeh"></p>
+<label for="note">喜欢它们哪一点？（选填）</label><textarea id="note" rows="3" aria-describedby="noteh"></textarea><p class="hint two" id="noteh"><span>只有管理员能看到，其他成员看不到。</span><span id="cnt"></span></p>
+<p class="err" id="err" role="alert"></p>
+<div class="row"><button class="btn main" id="send">提交投票</button><button class="btn" type="button" id="back">再看看</button></div>
+</form><div id="done" hidden><h2 id="okh" tabindex="-1"></h2><p id="okp"></p><p class="hint" id="okt"></p><div class="row"><button class="btn main" id="see">看结果</button><button class="btn" id="ok">继续逛</button></div></div></dialog>
 <script src="assets/gallery/data.js"></script>
 <script>
-const $=s=>document.querySelector(s),KEY='style-picks';let picks=new Set;try{picks=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch{}
-const list=$('#list'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let filter='all';
+const $=s=>document.querySelector(s);
+const list=$('#list'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 for(const d of DEMOS){const num=d.id.slice(0,2),el=document.createElement('article');el.className='d';el.dataset.id=d.id;
-el.innerHTML=`<a class="pv" href="demos/${d.id}/index.html" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/gallery/${d.id}.jpg" alt="" loading="lazy"><video src="assets/gallery/${d.id}.webm" muted loop playsinline preload="none"></video></a><div class="hd"><b>${num}</b><h2><a href="demos/${d.id}/index.html" target="_blank">${d.n}</a></h2><button aria-label="入围 ${d.n}">入围</button></div><p>${d.line}</p><div class="mt"><span class="sw" aria-hidden="true">${d.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${d.mood}</span><span>${d.play}</span></div>`;
+el.innerHTML=`<a class="pv" href="demos/${d.id}/index.html" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/gallery/${d.id}.jpg" alt="" loading="lazy"><video src="assets/gallery/${d.id}.webm" muted loop playsinline preload="none"></video></a><div class="hd"><b>${num}</b><h2><a href="demos/${d.id}/index.html" target="_blank">${d.n}</a></h2><button data-pick="${d.id}">选它</button></div><p>${d.line}</p><div class="mt"><span class="sw" aria-hidden="true">${d.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${d.mood}</span><span>${d.play}</span></div>`;
 const pv=el.querySelector('.pv'),v=el.querySelector('video');const on=()=>{if(still)return;v.play().then(()=>pv.classList.add('on')).catch(()=>{})},off=()=>{v.pause();pv.classList.remove('on')};
 if(matchMedia('(hover:hover)').matches){el.addEventListener('mouseenter',on);el.addEventListener('mouseleave',off)}else new IntersectionObserver(e=>e[0].isIntersecting?on():off(),{threshold:.7}).observe(pv);
-el.querySelector('button').onclick=()=>{picks.has(d.id)?picks.delete(d.id):picks.add(d.id);save()};list.append(el);
+list.append(el);
 const r=document.createElement('tr');r.innerHTML=`<td><a href="demos/${d.id}/index.html" target="_blank">${num} ${d.n}</a></td><td>${d.tone}</td><td>${d.mood}</td><td>${d.play}</td><td>${d.edit||''}</td><td>${d.fit||''}</td>`;$('#tb').append(r)}
 $('#rf').innerHTML=REFS.map(r=>`<a href="${r.u}" target="_blank" rel="noreferrer"><img src="assets/refs/${r.k}.jpg" alt="" loading="lazy"><b>${r.n}</b><span>${r.t}</span></a>`).join('');
-function save(){try{localStorage.setItem(KEY,JSON.stringify([...picks]))}catch{}draw()}
-function names(){return DEMOS.filter(d=>picks.has(d.id)).map(d=>d.id.slice(0,2)+' '+d.n)}
-function draw(){for(const el of list.children){const d=DEMOS.find(x=>x.id===el.dataset.id),p=picks.has(d.id);el.classList.toggle('picked',p);const b=el.querySelector('.hd button');b.setAttribute('aria-pressed',p);b.textContent=p?'已入围':'入围';el.hidden=!(filter==='all'||filter===d.tone||(filter==='pick'&&p))}$('#tray').classList.toggle('on',picks.size>0);$('#ts').textContent='已入围：'+names().join('、')}
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
-$('#cp').onclick=async e=>{const t='我入围的风格：'+names().join('、');try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}e.target.textContent='已复制';setTimeout(()=>e.target.textContent='复制我的选择',1500)};
-draw();
 </script>
+<script src="assets/gallery/vote.js"></script>
 </body></html>

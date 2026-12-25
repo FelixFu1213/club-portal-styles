@@ -1,0 +1,18 @@
+{
+  "name": "club-vote",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/prepare.mjs && vite",
+    "check": "tsc -p .",
+    "test:api": "node tests/api.mjs",
+    "deploy": "node scripts/prepare.mjs && tsc -p . && cf deploy",
+    "codes": "node scripts/codes.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "cf": "^1.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

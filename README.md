@@ -2,7 +2,7 @@
 
 为计算机 / AI 学生社团的门户网站做的 16 个风格演示。同一份内容，16 种做法，用来挑选正式网站的方向。
 
-**在线浏览：** https://felixfu1213.github.io/club-portal-styles/
+**在线浏览和投票：** https://vote.bzf.qzz.io/ （备用浏览地址：https://felixfu1213.github.io/club-portal-styles/ ）
 
 > 这是选型用的演示，不是正式网站。成员数、大事记、通知、新闻和项目都是虚构示例，与任何同名组织无关。
 
@@ -18,6 +18,7 @@
 | `assets/fonts/`、`assets/vendor/` | 本地字体与 3D / 动画库 |
 | `docs/` | 制作规范、概念说明和各模型的原始提案 |
 | `tools/` | 截图自检与预览录制脚本 |
+| `vote/` | 投票服务（Cloudflare Worker + D1），说明见 [vote/README.md](vote/README.md) |
 
 ## 本地使用
 

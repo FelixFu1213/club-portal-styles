@@ -1,0 +1,7 @@
+node_modules/
+public/
+private/
+.cloudflare/
+dist/
+.env
+.env.local
