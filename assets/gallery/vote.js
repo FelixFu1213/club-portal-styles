@@ -1,4 +1,4 @@
-/* 图册投票。接口约定见 vote/API.md。依赖 data.js（DEMOS）和 index.html 里的 $ / list。 */
+/* 图册投票。接口约定见 vote/API.md。依赖 data.js（DEMOS）和 vote/page/index.html 里的 $ / list。 */
 (() => {
 'use strict';
 const SITE = 'https://vote.bzf.qzz.io/';

@@ -1,6 +1,6 @@
 # 投票服务
 
-Cloudflare Worker + D1。图册页面和接口都在 https://vote.bzf.qzz.io ，规则与接口见 [API.md](API.md)。
+Cloudflare Worker + D1。投票页（源文件 `vote/page/index.html`）和接口都在 https://vote.bzf.qzz.io ，规则与接口见 [API.md](API.md)。
 
 ## 怎么投
 
@@ -14,10 +14,10 @@ Cloudflare Worker + D1。图册页面和接口都在 https://vote.bzf.qzz.io ，
 npm install
 cp .env.example .env      # 填 Cloudflare 账号 ID
 npx cf auth login         # 只需一次
-npm run deploy            # 把上一级的图册一起打包上传
+npm run deploy            # 把投票页和上一级的模板、素材一起打包上传
 ```
 
-改了图册或演示后重新运行 `npm run deploy`。GitHub Pages 由推送触发，两边互不影响。
+改了投票页、`assets/` 或模板后重新运行 `npm run deploy`。仓库根目录的 `index.html` 是 GitHub Pages 上的模板库首页，由推送触发更新，不会进投票站。
 
 ## 重新开始一轮
 
